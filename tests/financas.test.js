@@ -85,3 +85,12 @@ test('valor tem mínimo de R$ 0,01, máximo de R$ 1 bilhão e 2 casas decimais (
   assert.deepEqual(erroDe(10.999), ['Use no máximo 2 casas decimais.']);
   for (const ok of [0.01, 0.1 + 0.2, 42.9, 1_000_000_000]) assert.deepEqual(erroDe(ok), [], String(ok));
 });
+
+test('data precisa existir e estar entre 2000 e 2100 (#8)', () => {
+  const erroDe = (data) => F.validarLancamento({ tipo: 'despesa', descricao: 'X', valor: 1, data, categoria: 'Lazer' });
+  assert.deepEqual(erroDe('0001-01-01'), ['Informe uma data entre 2000 e 2100.']);
+  assert.deepEqual(erroDe('9999-12-31'), ['Informe uma data entre 2000 e 2100.']);
+  assert.deepEqual(erroDe('2026-02-30'), ['Informe uma data válida.']);
+  assert.deepEqual(erroDe(''), ['Informe uma data válida.']);
+  assert.deepEqual(erroDe('2028-02-29'), []);
+});
