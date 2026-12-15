@@ -1,0 +1,33 @@
+name: Relatar um bug
+description: Algo não funciona como deveria
+title: "[BUG] "
+labels: [bug]
+body:
+  - type: textarea
+    id: resumo
+    attributes: { label: Resumo, description: O que está errado, em uma ou duas frases. }
+    validations: { required: true }
+  - type: textarea
+    id: passos
+    attributes: { label: Passos para reproduzir, placeholder: "1. Abrir...\n2. Clicar em...\n3. ..." }
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes: { label: Resultado esperado }
+    validations: { required: true }
+  - type: textarea
+    id: obtido
+    attributes: { label: Resultado obtido, description: Inclua mensagens de erro e prints. }
+    validations: { required: true }
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade
+      options:
+        - Alta (impede o uso ou grava dado errado)
+        - Média (atrapalha, mas tem contorno)
+        - Baixa (incômodo pequeno)
+    validations: { required: true }
+  - type: input
+    id: ambiente
+    attributes: { label: Navegador e sistema, placeholder: "Chrome 140, Windows 11" }
