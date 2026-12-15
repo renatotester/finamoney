@@ -54,8 +54,9 @@ form.addEventListener('submit', (e) => {
     $('erros').textContent = erros.join(' ');
     return;
   }
-  if (editando) {
-    Object.assign(estado.lancamentos.find((x) => x.id === editando), l);
+  const emEdicao = editando && estado.lancamentos.find((x) => x.id === editando);
+  if (emEdicao) {
+    Object.assign(emEdicao, l);
   } else {
     estado.lancamentos.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), criadoEm: Date.now(), ...l });
   }
@@ -85,6 +86,7 @@ function excluir(id) {
   const l = estado.lancamentos.find((x) => x.id === id);
   if (!l || !confirm(`Excluir "${l.descricao}" (${brl.format(l.valor)})?`)) return;
   estado.lancamentos = estado.lancamentos.filter((x) => x.id !== id);
+  if (editando === id) limparFormulario(); // o item em edição deixou de existir
   salvar();
   render();
 }
