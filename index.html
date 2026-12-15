@@ -28,6 +28,11 @@
     Você está vendo <strong>dados de exemplo</strong>. Seus lançamentos ficam salvos só neste navegador.
     <button type="button" id="limpar-exemplo" class="link">Começar do zero</button>
   </p>
+  <script>
+    // Decide o aviso antes da primeira pintura da tela, para o layout não "pular" (CLS).
+    try { const s = JSON.parse(localStorage.getItem('finamoney-v1')); document.getElementById('aviso-exemplo').hidden = !!(s && Array.isArray(s.lancamentos) && !s.exemplo); }
+    catch { document.getElementById('aviso-exemplo').hidden = false; }
+  </script>
 
   <main>
     <section class="cartoes" aria-label="Resumo do mês">
