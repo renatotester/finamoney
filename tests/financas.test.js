@@ -69,3 +69,10 @@ test('valor digitado no formato brasileiro é lido corretamente (#3)', () => {
   assert.ok(Number.isNaN(F.lerValor('')));
   assert.ok(Number.isNaN(F.lerValor('-5')));
 });
+
+test('CSV neutraliza fórmulas na descrição (#5)', () => {
+  const linha = (descricao) => F.paraCsv([{ data: '2026-12-01', tipo: 'despesa', descricao, categoria: 'Lazer', valor: 1 }]).split('\n')[1];
+  assert.equal(linha('=HYPERLINK("http://x","y")'), '2026-12-01;despesa;"\'=HYPERLINK(""http://x"",""y"")";"Lazer";1,00');
+  for (const perigoso of ['+1', '-1', '@SOMA(A1)', '\tx']) assert.match(linha(perigoso), /;"'/);
+  assert.equal(linha('Mercado'), '2026-12-01;despesa;"Mercado";"Lazer";1,00');
+});

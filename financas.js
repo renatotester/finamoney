@@ -90,7 +90,9 @@
   }
 
   function paraCsv(lancamentos) {
-    const aspas = (t) => `"${String(t).replace(/"/g, '""')}"`;
+    // Célula que começa com = + - @ (ou tab/quebra de linha) vira fórmula no Excel: prefixar com ' (OWASP CSV Injection).
+    const seguro = (t) => (/^[=+\-@\t\r]/.test(String(t)) ? `'${t}` : String(t));
+    const aspas = (t) => `"${seguro(t).replace(/"/g, '""')}"`;
     const linhas = lancamentos.map((l) =>
       [l.data, l.tipo, aspas(l.descricao), aspas(l.categoria), Number(l.valor).toFixed(2).replace('.', ',')].join(';'));
     return ['data;tipo;descricao;categoria;valor', ...linhas].join('\n');
