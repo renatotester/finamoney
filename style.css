@@ -69,7 +69,7 @@ button.secundario { background: transparent; color: var(--texto); border: 1px so
 .amostra.receita { background: var(--serie-receita); }
 .amostra.despesa { background: var(--serie-despesa); }
 .grafico-wrap { position: relative; }
-#grafico-historico { width: 100%; display: block; overflow: visible; }
+#grafico-historico { width: 100%; height: 240px; display: block; overflow: visible; } /* altura reservada: evita o layout "pular" (CLS) */
 #grafico-historico .receita { fill: var(--serie-receita); }
 #grafico-historico .despesa { fill: var(--serie-despesa); }
 #grafico-historico .grade-linha { stroke: #edf0f5; stroke-width: 1; }
