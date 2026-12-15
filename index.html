@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinaMoney · Controle financeiro pessoal</title>
+  <meta name="description" content="FinaMoney: registre receitas e despesas, veja o saldo do mês, para onde vai o seu dinheiro e a evolução dos últimos 6 meses.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">₣</span>
+      <div>
+        <h1>FinaMoney</h1>
+        <p>Controle financeiro pessoal</p>
+      </div>
+    </div>
+    <div class="mes-nav" role="group" aria-label="Mês">
+      <button type="button" id="mes-anterior" aria-label="Mês anterior">‹</button>
+      <label for="mes" class="sr-only">Mês</label>
+      <input type="month" id="mes">
+      <button type="button" id="mes-seguinte" aria-label="Próximo mês">›</button>
+    </div>
+  </header>
+
+  <p id="aviso-exemplo" class="aviso" hidden>
+    Você está vendo <strong>dados de exemplo</strong>. Seus lançamentos ficam salvos só neste navegador.
+    <button type="button" id="limpar-exemplo" class="link">Começar do zero</button>
+  </p>
+
+  <main>
+    <section class="cartoes" aria-label="Resumo do mês">
+      <div class="cartao"><span>Receitas</span><b id="c-receitas">–</b></div>
+      <div class="cartao"><span>Despesas</span><b id="c-despesas">–</b></div>
+      <div class="cartao"><span>Resultado do mês</span><b id="c-resultado">–</b></div>
+      <div class="cartao destaque"><span>Saldo acumulado</span><b id="c-saldo">–</b></div>
+    </section>
+
+    <div class="grade">
+      <section class="painel" aria-labelledby="t-novo">
+        <h2 id="t-novo">Novo lançamento</h2>
+        <form id="form" novalidate>
+          <fieldset class="tipo">
+            <legend class="sr-only">Tipo</legend>
+            <label><input type="radio" name="tipo" value="despesa" checked> Despesa</label>
+            <label><input type="radio" name="tipo" value="receita"> Receita</label>
+          </fieldset>
+          <label for="descricao">Descrição</label>
+          <input id="descricao" maxlength="60" placeholder="Ex.: Supermercado" required>
+          <div class="duas">
+            <div>
+              <label for="valor">Valor (R$)</label>
+              <input id="valor" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0,00" required>
+            </div>
+            <div>
+              <label for="data">Data</label>
+              <input id="data" type="date" required>
+            </div>
+          </div>
+          <label for="categoria">Categoria</label>
+          <select id="categoria"></select>
+          <p id="erros" class="erros" role="alert"></p>
+          <div class="acoes">
+            <button type="submit" id="salvar">Adicionar</button>
+            <button type="button" id="cancelar" class="secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="t-cat">
+        <h2 id="t-cat">Para onde foi o dinheiro</h2>
+        <div id="grafico-categorias" class="barras-h"></div>
+        <details class="tabela-dados">
+          <summary>Ver como tabela</summary>
+          <table id="tabela-categorias"></table>
+        </details>
+      </section>
+    </div>
+
+    <section class="painel" aria-labelledby="t-hist">
+      <div class="cab">
+        <h2 id="t-hist">Receitas e despesas · últimos 6 meses</h2>
+        <ul class="legenda" aria-label="Legenda">
+          <li><span class="amostra receita"></span>Receitas</li>
+          <li><span class="amostra despesa"></span>Despesas</li>
+        </ul>
+      </div>
+      <div class="grafico-wrap">
+        <svg id="grafico-historico" role="img" aria-labelledby="t-hist"></svg>
+        <div id="dica" class="dica" role="tooltip" hidden></div>
+      </div>
+      <details class="tabela-dados">
+        <summary>Ver como tabela</summary>
+        <table id="tabela-historico"></table>
+      </details>
+    </section>
+
+    <section class="painel" aria-labelledby="t-lanc">
+      <div class="cab">
+        <h2 id="t-lanc">Lançamentos do mês</h2>
+        <div class="filtros">
+          <label for="busca" class="sr-only">Buscar</label>
+          <input id="busca" type="search" placeholder="Buscar…">
+          <label for="filtro-tipo" class="sr-only">Tipo</label>
+          <select id="filtro-tipo">
+            <option value="todos">Todos</option>
+            <option value="receita">Receitas</option>
+            <option value="despesa">Despesas</option>
+          </select>
+          <button type="button" id="exportar" class="secundario">Exportar CSV</button>
+        </div>
+      </div>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+
+  <footer>FinaMoney · feito por Renato · <a href="https://github.com/renatotester/finamoney">código no GitHub</a></footer>
+
+  <script src="financas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "finamoney",
+  "version": "1.0.0",
+  "description": "Controle financeiro pessoal no navegador: receitas, despesas, gráficos e exportação CSV.",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "Renato",
+  "license": "MIT"
+}
