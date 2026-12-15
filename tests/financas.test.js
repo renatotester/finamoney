@@ -76,3 +76,12 @@ test('CSV neutraliza fórmulas na descrição (#5)', () => {
   for (const perigoso of ['+1', '-1', '@SOMA(A1)', '\tx']) assert.match(linha(perigoso), /;"'/);
   assert.equal(linha('Mercado'), '2026-12-01;despesa;"Mercado";"Lazer";1,00');
 });
+
+test('valor tem mínimo de R$ 0,01, máximo de R$ 1 bilhão e 2 casas decimais (#6, #7)', () => {
+  const erroDe = (valor) => F.validarLancamento({ tipo: 'despesa', descricao: 'X', valor, data: '2026-12-01', categoria: 'Lazer' });
+  assert.deepEqual(erroDe(0.001), ['O valor precisa ser de pelo menos R$ 0,01.']);
+  assert.deepEqual(erroDe(NaN), ['O valor precisa ser de pelo menos R$ 0,01.']);
+  assert.deepEqual(erroDe(12345678901234), ['O valor máximo é R$ 1.000.000.000,00.']);
+  assert.deepEqual(erroDe(10.999), ['Use no máximo 2 casas decimais.']);
+  for (const ok of [0.01, 0.1 + 0.2, 42.9, 1_000_000_000]) assert.deepEqual(erroDe(ok), [], String(ok));
+});

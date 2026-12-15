@@ -9,6 +9,8 @@
     despesa: ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Educação', 'Lazer', 'Assinaturas', 'Outros'],
   };
 
+  const VALOR_MIN = 0.01;
+  const VALOR_MAX = 1_000_000_000; // acima disso a soma em centavos perderia precisão
   // Centavos inteiros evitam erro de arredondamento (0,1 + 0,2).
   const paraCentavos = (valor) => Math.round(Number(valor) * 100);
   const mesDe = (data) => data.slice(0, 7); // "2026-12-15" -> "2026-12"
@@ -28,7 +30,10 @@
     const erros = [];
     if (!['receita', 'despesa'].includes(l.tipo)) erros.push('Escolha receita ou despesa.');
     if (!l.descricao || !String(l.descricao).trim()) erros.push('Escreva uma descrição.');
-    if (!(Number(l.valor) > 0)) erros.push('O valor precisa ser maior que zero.');
+    const v = Number(l.valor);
+    if (!Number.isFinite(v) || v < VALOR_MIN) erros.push('O valor precisa ser de pelo menos R$ 0,01.');
+    else if (v > VALOR_MAX) erros.push('O valor máximo é R$ 1.000.000.000,00.');
+    else if (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6) erros.push('Use no máximo 2 casas decimais.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || '') || Number.isNaN(new Date(`${l.data}T12:00:00`).getTime())) erros.push('Informe uma data válida.');
     if (l.tipo && CATEGORIAS[l.tipo] && !CATEGORIAS[l.tipo].includes(l.categoria)) erros.push('Escolha uma categoria.');
     return erros;
