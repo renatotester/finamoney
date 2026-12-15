@@ -57,3 +57,15 @@ test('dados de exemplo são válidos e cobrem 6 meses', () => {
   for (const l of ex) assert.deepEqual(F.validarLancamento(l), [], JSON.stringify(l));
   assert.equal(new Set(ex.map((l) => l.data.slice(0, 7))).size, 6);
 });
+
+test('valor digitado no formato brasileiro é lido corretamente (#3)', () => {
+  assert.equal(F.lerValor('42,90'), 42.9);
+  assert.equal(F.lerValor('42.90'), 42.9);
+  assert.equal(F.lerValor('1.234,56'), 1234.56);
+  assert.equal(F.lerValor('R$ 1.234,56'), 1234.56);
+  assert.equal(F.lerValor('1.234.567'), 1234567);
+  assert.equal(F.lerValor(' 15 '), 15);
+  assert.ok(Number.isNaN(F.lerValor('abc')));
+  assert.ok(Number.isNaN(F.lerValor('')));
+  assert.ok(Number.isNaN(F.lerValor('-5')));
+});

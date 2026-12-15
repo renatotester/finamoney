@@ -45,7 +45,7 @@ form.addEventListener('submit', (e) => {
   const l = {
     tipo: tipoSelecionado(),
     descricao: $('descricao').value.trim(),
-    valor: Number($('valor').value),
+    valor: F.lerValor($('valor').value),
     data: $('data').value,
     categoria: campoCategoria.value,
   };
@@ -74,7 +74,7 @@ function editar(id) {
   form.querySelector(`input[name=tipo][value=${l.tipo}]`).checked = true;
   preencherCategorias(l.tipo, l.categoria);
   $('descricao').value = l.descricao;
-  $('valor').value = l.valor;
+  $('valor').value = String(l.valor).replace('.', ',');
   $('data').value = l.data;
   $('salvar').textContent = 'Salvar alteração';
   $('cancelar').hidden = false;

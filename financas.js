@@ -13,6 +13,17 @@
   const paraCentavos = (valor) => Math.round(Number(valor) * 100);
   const mesDe = (data) => data.slice(0, 7); // "2026-12-15" -> "2026-12"
 
+  // Lê o valor como o brasileiro digita: "42,90", "42.90", "1.234,56", "R$ 1.234,56".
+  // Devolve NaN quando não é um número.
+  function lerValor(entrada) {
+    if (typeof entrada === 'number') return entrada;
+    let t = String(entrada ?? '').replace(/R\$|\s/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); // vírgula é o decimal; pontos são milhar
+    else if ((t.match(/\./g) || []).length > 1) t = t.replace(/\./g, ''); // "1.234.567" = milhar
+    return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+  }
+
   function validarLancamento(l) {
     const erros = [];
     if (!['receita', 'despesa'].includes(l.tipo)) erros.push('Escolha receita ou despesa.');
@@ -114,5 +125,5 @@
     return lista.map((l, i) => ({ id: `ex-${i}`, criadoEm: i, ...l }));
   }
 
-  return { CATEGORIAS, validarLancamento, resumoDoMes, saldoAcumulado, despesasPorCategoria, historico, mesesAnteriores, filtrar, paraCsv, exemplo };
+  return { CATEGORIAS, lerValor, validarLancamento, resumoDoMes, saldoAcumulado, despesasPorCategoria, historico, mesesAnteriores, filtrar, paraCsv, exemplo };
 });
